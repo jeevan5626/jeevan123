@@ -3,6 +3,7 @@ pipeline {
     agent any
 
     stages {
+
         stage('Checkout') {
             steps {
                 checkout scm
@@ -11,21 +12,21 @@ pipeline {
 
         stage('Build') {
             steps {
-                echo 'Compiling Java Application'
+                echo 'Compiling Java Files'
                 bat 'javac App.java Calculator.java'
             }
         }
 
         stage('Test') {
             steps {
-                echo 'Running Automated Tests'
+                echo 'Running Calculator Tests'
                 bat 'java Calculator'
             }
         }
 
         stage('Run Application') {
             steps {
-                echo 'Running Java Application'
+                echo 'Running App.java'
                 bat 'java App'
             }
         }
@@ -35,6 +36,7 @@ pipeline {
         success {
             echo 'CI Pipeline completed successfully'
         }
+
         failure {
             echo 'CI Pipeline failed'
         }
